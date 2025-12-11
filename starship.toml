@@ -1,0 +1,76 @@
+# ── ADELAIDE PINK (two-line neon hacker barbie) ───────────────────────
+add_newline = false
+
+# Color palette:
+#   Neon Pink:      #FF4DD8
+#   Hot Pink:       #FF2EBF
+#   Soft Pink:      #FFB3F0
+#   Deep Pink:      #B21880
+
+format = """
+[╭─](bold #FF4DD8)$username@$hostname [](bold #FF4DD8) [$directory](bold #FFB3F0) \
+$git_branch$git_status $python$nodejs$rust$time
+[╰─](bold #FF4DD8)$character
+"""
+
+# ── Prompt symbol ─────────────────────────────────────────────────────
+[character]
+success_symbol = "[❯](bold #FF4DD8) "
+error_symbol   = "[🔥](bold #FF2EBF) "
+
+# ── Identity (username, hostname) ─────────────────────────────────────
+[username]
+show_always = true
+style_user = "bold #FF4DD8"
+style_root = "bold #FF4DD8"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bold #FF4DD8"
+format = "[@$hostname]($style)"
+
+# ── Directory ─────────────────────────────────────────────────────────
+[directory]
+truncation_length = 3
+style = "bold #FFB3F0"
+format = "[$path]($style)"
+
+# ── Git ───────────────────────────────────────────────────────────────
+[git_branch]
+symbol = " "
+style = "bold #FF4DD8"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#FF4DD8"
+format = "[($all_status$ahead_behind )]($style)"
+
+# ── Runtimes (Python, Node, Rust) ─────────────────────────────────────
+[python]
+symbol = "🐍 "
+style = "bold #FF4DD8"
+format = "[$symbol$version]($style) "
+
+[nodejs]
+symbol = "⬢ "
+style = "bold #FF4DD8"
+format = "[$symbol$version]($style) "
+
+[rust]
+symbol = "🦀 "
+style = "bold #FF4DD8"
+format = "[$symbol$version]($style) "
+
+# ── Time (right side) ─────────────────────────────────────────────────
+[time]
+disabled = false
+time_format = "%I:%M%p"
+style = "#FFB3F0"
+format = "[$time]($style) "
+
+# ── Command duration (>500ms) ─────────────────────────────────────────
+[cmd_duration]
+min_time = 500
+style = "bold #FF4DD8"
+format = "[⏱ $duration]($style) "

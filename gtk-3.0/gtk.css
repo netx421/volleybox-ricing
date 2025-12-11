@@ -1,0 +1,231 @@
+/***********************************************************
+ * ADELAIDE — GTK 3 PINK HACKER DARK THEME
+ * Layered on top of Adwaita-dark + Papirus-Dark
+ ***********************************************************/
+
+/* Core palette */
+@define-color adelaide-bg            #000000;
+@define-color adelaide-bg-alt        #050008;
+@define-color adelaide-bg-strong     #0A0010;
+
+@define-color adelaide-fg            #FFB3F0;  /* main text */
+@define-color adelaide-fg-muted      #B84C9C;
+@define-color adelaide-fg-strong     #FFFFFF;
+
+@define-color adelaide-accent        #FF4DD8;  /* neon pink */
+@define-color adelaide-accent-hot    #FF2EBF;  /* hot pink */
+@define-color adelaide-accent-soft   #FF7EE6;  /* soft pink */
+@define-color adelaide-accent-deep   #B21880;  /* deep magenta */
+
+@define-color theme_base_color       @adelaide-bg;
+@define-color theme_bg_color         @adelaide-bg-alt;
+@define-color theme_fg_color         @adelaide-fg;
+@define-color theme_text_color       @adelaide-fg;
+@define-color theme_selected_bg_color @adelaide-accent-deep;
+@define-color theme_selected_fg_color @adelaide-fg-strong;
+@define-color theme_unfocused_selected_bg_color @adelaide-accent-deep;
+
+/* Global background + text */
+window,
+dialog,
+.background,
+.view {
+    background-color: @adelaide-bg;
+    color: @adelaide-fg;
+}
+
+/* Text views, entries, lists */
+textview,
+textview.view,
+entry,
+.entry,
+treeview,
+.view,
+list,
+list row {
+    background-color: @adelaide-bg-alt;
+    color: @adelaide-fg;
+}
+
+/* Headers / titlebars */
+headerbar,
+.titlebar {
+    background-color: @adelaide-bg-strong;
+    color: @adelaide-fg;
+    border-bottom: 1px solid @adelaide-accent;
+    box-shadow:
+        0 0 6px alpha(@adelaide-accent, 0.35),
+        0 0 16px alpha(@adelaide-accent-deep, 0.45);
+}
+
+/* Headerbar buttons (close/min/max etc.) */
+headerbar button.titlebutton {
+    background: transparent;
+    color: @adelaide-fg-muted;
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+headerbar button.titlebutton:hover {
+    background: alpha(@adelaide-accent-hot, 0.18);
+    color: @adelaide-fg-strong;
+}
+
+/* General buttons */
+button,
+.button {
+    background-image: none;
+    background-color: @adelaide-bg-alt;
+    color: @adelaide-fg;
+    border-radius: 6px;
+    border: 1px solid alpha(@adelaide-accent-deep, 0.6);
+    box-shadow:
+        0 0 4px alpha(@adelaide-accent, 0.25);
+}
+
+button:hover,
+.button:hover {
+    background-color: alpha(@adelaide-accent-deep, 0.25);
+    border-color: @adelaide-accent-hot;
+    color: @adelaide-fg-strong;
+    box-shadow:
+        0 0 6px alpha(@adelaide-accent-hot, 0.45);
+}
+
+button:active,
+.button:active,
+button:checked,
+.button:checked {
+    background-color: @adelaide-accent-deep;
+    border-color: @adelaide-accent-hot;
+    color: @adelaide-fg-strong;
+}
+
+/* Checkboxes / radio buttons */
+check,
+checkbutton,
+radio,
+radiobutton {
+    color: @adelaide-fg;
+}
+
+check:checked,
+checkbutton:checked,
+radio:checked,
+radiobutton:checked {
+    color: @adelaide-accent;
+}
+
+/* Entries (text fields, search bars, etc) */
+entry,
+.entry {
+    background-color: @adelaide-bg-alt;
+    color: @adelaide-fg;
+    border-radius: 4px;
+    border: 1px solid alpha(@adelaide-accent-deep, 0.7);
+    box-shadow: inset 0 0 0 1px alpha(@adelaide-accent-deep, 0.3);
+}
+
+entry:focus,
+.entry:focus {
+    border-color: @adelaide-accent-hot;
+    box-shadow:
+        0 0 4px alpha(@adelaide-accent-hot, 0.6);
+}
+
+/* Selection colors */
+selection,
+:selected,
+:selected:focus,
+.view:selected,
+.view:selected:focus {
+    background-color: @adelaide-accent-deep;
+    color: @adelaide-fg-strong;
+}
+
+/* Tree/list row hover/active */
+list row:hover,
+.view:hover:selected {
+    background-color: alpha(@adelaide-accent-deep, 0.55);
+}
+
+/* Links */
+.link,
+GtkLabel.link {
+    color: @adelaide-accent-soft;
+}
+
+.link:hover,
+GtkLabel.link:hover {
+    color: @adelaide-accent-hot;
+}
+
+/* Scrollbars */
+scrollbar {
+    background-color: @adelaide-bg-alt;
+}
+
+scrollbar slider {
+    background-color: alpha(@adelaide-accent-deep, 0.85);
+    border-radius: 999px;
+    border: 1px solid alpha(@adelaide-accent-soft, 0.7);
+    min-width: 6px;
+    min-height: 30px;
+}
+
+scrollbar slider:hover {
+    background-color: @adelaide-accent-hot;
+}
+
+/* Progress bars */
+progressbar trough,
+progressbar {
+    background-color: @adelaide-bg-alt;
+}
+
+progressbar progress {
+    background-color: @adelaide-accent;
+    border-radius: 999px;
+}
+
+/* Scales / sliders */
+scale trough {
+    background-color: @adelaide-bg-alt;
+}
+
+scale highlight {
+    background-color: @adelaide-accent;
+}
+
+scale slider {
+    background-color: @adelaide-accent-soft;
+    border-radius: 999px;
+}
+
+/* Menus */
+menubar,
+menu,
+menuitem {
+    background-color: @adelaide-bg-strong;
+    color: @adelaide-fg;
+}
+
+menuitem:hover {
+    background-color: @adelaide-accent-deep;
+    color: @adelaide-fg-strong;
+}
+
+/* Tooltips */
+tooltip {
+    background-color: @adelaide-bg-strong;
+    color: @adelaide-fg;
+    border: 1px solid @adelaide-accent;
+}
+
+/* Focus outlines */
+*:focus {
+    outline-color: @adelaide-accent-hot;
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: 1px;
+}
